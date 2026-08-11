@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <title>KennyChan_</title>
+
+  <!-- Preload heavy images -->
+  <link rel="preload" as="image" href="https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg">
+  <link rel="preload" as="image" href="https://cdn.discordapp.com/avatars/426206662425051136/3854cb2792f754bd0c5c89a89d9c6c53.png?size=256">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -176,6 +181,7 @@
     .page-header {
       padding: 3.2rem 0 0.8rem;
       text-align: center;
+      position: relative;
     }
     .page-header h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -194,6 +200,43 @@
     }
 
     section { padding: 1.8rem 0 1.5rem; }
+
+    .moe-counter-header {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .moe-counter-header img {
+      height: 52px;
+      width: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+
+    .greeting-wrap {
+      margin-top: 0.85rem;
+      min-height: 1.4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .greeting-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .greeting-text.fade-out {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    .greeting-text.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     .section-title {
       font-size: 0.9rem;
@@ -251,11 +294,13 @@
       box-shadow: 0 12px 40px rgba(0,0,0,0.45);
     }
     .discord-banner {
-      height: 130px; width: 100%;
+      height: 130px;
+      width: 100%;
       background-color: #1a1a1e;
       background-image: url('https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg');
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
     }
     .discord-body { position: relative; padding: 0 1.3rem 1.2rem; }
     .discord-avatar-wrap {
@@ -357,22 +402,6 @@
     .discord-badge.nitro { background: rgba(246, 135, 179, 0.15); border-color: rgba(246, 135, 179, 0.35); color: #f6a9c8; }
     .discord-badge.hypesquad { background: rgba(255, 115, 70, 0.15); border-color: rgba(255, 115, 70, 0.35); color: #ff9b7a; }
     .discord-badge.early { background: rgba(255, 200, 60, 0.12); border-color: rgba(255, 200, 60, 0.3); color: #ffd56a; }
-
-    .spotify-section {
-      display: none; margin-top: 0.85rem; padding-top: 0.9rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      align-items: center; gap: 0.9rem;
-    }
-    .spotify-section.visible { display: flex; }
-    .spotify-art { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #111; }
-    .spotify-meta { flex: 1; min-width: 0; }
-    .spotify-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: #1db954; }
-    .spotify-song {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.94rem; font-weight: 600;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .spotify-artist { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .card {
       background: var(--card-bg);
@@ -527,6 +556,7 @@
     @media (max-width: 600px) {
       .container { padding: 0 1.1rem; }
       .page-header { padding: 2.6rem 0 0.6rem; }
+      .moe-counter-header img { height: 44px; }
       section { padding: 1.5rem 0 1.2rem; }
       .discord-banner { height: 110px; }
       .discord-avatar-wrap { width: 90px; height: 90px; margin-top: -42px; }
@@ -541,6 +571,7 @@
     @media (max-width: 400px) {
       .bottom-nav-btn { min-width: 54px; }
       .discord-name { font-size: 1.15rem; }
+      .moe-counter-header img { height: 40px; }
     }
 
     @supports (padding: max(0px)) {
@@ -576,6 +607,17 @@
     <div class="page-header">
       <h1>About Me</h1>
       <p>KennyChan_ · He/Him</p>
+      <div class="greeting-wrap">
+        <p id="greetingText" class="greeting-text">good evening visitor :)</p>
+        <div class="moe-counter-header">
+          <img
+            id="moeCounter"
+            src="https://moe-counter-cf.raghavcheel.workers.dev/kennychan17?theme=rule34&length=4"
+            alt="visitor counter"
+            loading="eager"
+          />
+        </div>
+      </div>
     </div>
     <main class="container">
       <section>
@@ -599,14 +641,6 @@
             </div>
             <div id="lanyardActivity" class="discord-activity"></div>
             <div class="profile-badges" id="profileBadges"></div>
-            <div id="spotifySection" class="spotify-section">
-              <img id="spotifyArt" class="spotify-art" src="" alt="">
-              <div class="spotify-meta">
-                <div class="spotify-label">Now Playing</div>
-                <div id="spotifySong" class="spotify-song">—</div>
-                <div id="spotifyArtist" class="spotify-artist">—</div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -639,7 +673,7 @@
         </article>
         <article class="card blog-card">
           <h3>ADHD</h3>
-          <p>I have hyperactivity disorder \~ ADHD I get distracted so easily.</p>
+          <p>I have hyperactivity disorder \\~ ADHD I get distracted so easily.</p>
           <div class="blog-meta">Overthinking</div>
         </article>
         <article class="card blog-card">
@@ -651,34 +685,7 @@
     </main>
   </div>
 
-  <!-- 3. TRACKS -->
-  <div id="page-tracks" class="page">
-    <div class="page-header">
-      <h1>Recent Tracks</h1>
-      <p>What I've been listening to</p>
-    </div>
-    <main class="container">
-      <section>
-        <div class="section-header">
-          <div class="section-title">Recently Played</div>
-          <button class="refresh-btn" id="refreshLastfm" title="Refresh">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-            </svg>
-          </button>
-        </div>
-        <div class="card" id="lastfmTracks">
-          <div class="lastfm-loading">
-            <div class="lastfm-spinner"></div>
-            <div class="lastfm-loading-text">Loading tracks...</div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 4. SOCIALS -->
+  <!-- 3. SOCIALS + RECENT TRACKS -->
   <div id="page-socials" class="page">
     <div class="page-header">
       <h1>Socials</h1>
@@ -713,6 +720,24 @@
           </a>
         </div>
       </section>
+
+      <section style="margin-top: 2.2rem;">
+        <div class="section-header">
+          <div class="section-title">Recently Played</div>
+          <button class="refresh-btn" id="refreshLastfm" title="Refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="lastfmTracks">
+          <div class="lastfm-loading">
+            <div class="lastfm-spinner"></div>
+            <div class="lastfm-loading-text">Loading tracks...</div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -726,10 +751,6 @@
       <button class="bottom-nav-btn" data-page="blog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Blog
-      </button>
-      <button class="bottom-nav-btn" data-page="tracks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        Tracks
       </button>
       <button class="bottom-nav-btn" data-page="socials">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -746,6 +767,7 @@
     const enterScreen = document.getElementById('enter-screen');
     let progress = 0;
     let finished = false;
+    let tracksLoaded = false;
 
     function setProgress(value, text) {
       if (finished) return;
@@ -764,23 +786,34 @@
       }, 350);
     }
 
+    // Force load banner + avatar as early as possible
     const bannerPromise = new Promise(resolve => {
       const img = new Image();
       img.src = 'https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg';
       if (img.complete) resolve();
-      else { img.onload = resolve; img.onerror = resolve; }
+      else {
+        img.onload = resolve;
+        img.onerror = resolve;
+      }
     });
 
     const avatarPromise = new Promise(resolve => {
       const img = new Image();
       img.src = 'https://cdn.discordapp.com/avatars/426206662425051136/3854cb2792f754bd0c5c89a89d9c6c53.png?size=256';
       if (img.complete) resolve();
-      else { img.onload = resolve; img.onerror = resolve; }
+      else {
+        img.onload = resolve;
+        img.onerror = resolve;
+      }
     });
+
+    // Start Last.fm tracks immediately during loading screen
+    fetchLastfm();
+    tracksLoaded = true;
 
     Promise.all([document.fonts.ready, bannerPromise, avatarPromise]).then(() => {
       setProgress(90, 'Almost ready...');
-      setTimeout(finishLoader, 500);
+      setTimeout(finishLoader, 400);
     });
 
     setTimeout(() => setProgress(25, 'Loading fonts...'), 100);
@@ -791,19 +824,27 @@
     // ========== ENTER SCREEN ==========
     enterScreen.addEventListener('click', () => {
       enterScreen.classList.add('hide');
-      setTimeout(() => enterScreen.remove(), 600);
+      setTimeout(() => {
+        enterScreen.remove();
+
+        if (!window.__greetingStarted) {
+          window.__greetingStarted = true;
+
+          waitForMoeImage()
+            .then(() => fetchVisitorCount())
+            .then(() => startGreetingRotation());
+        }
+      }, 600);
     });
 
     // ========== SMOOTH PAGE TRANSITIONS ==========
     const pages = {
       about: document.getElementById('page-about'),
       blog: document.getElementById('page-blog'),
-      tracks: document.getElementById('page-tracks'),
       socials: document.getElementById('page-socials')
     };
     const navBtns = document.querySelectorAll('.bottom-nav-btn');
     let currentPage = 'about';
-    let tracksLoaded = false;
     let isTransitioning = false;
 
     function showPage(name) {
@@ -813,17 +854,14 @@
       const current = pages[currentPage];
       const next = pages[name];
 
-      // Exit current page
       current.classList.add('exit');
       current.classList.remove('active');
 
-      // After short delay, show next page
       setTimeout(() => {
         current.classList.remove('exit');
         current.style.display = 'none';
 
         next.style.display = 'block';
-        // Force reflow
         next.offsetHeight;
         next.classList.add('active');
 
@@ -831,14 +869,12 @@
         navBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.page === name));
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        if (name === 'tracks' && !tracksLoaded) {
+        if (name === 'socials' && !tracksLoaded) {
           tracksLoaded = true;
           fetchLastfm();
         }
 
-        setTimeout(() => {
-          isTransitioning = false;
-        }, 400);
+        setTimeout(() => { isTransitioning = false; }, 400);
       }, 200);
     }
 
@@ -946,20 +982,12 @@
       }
 
       const enterSong = document.getElementById('enterSong');
-      if (data.listening_to_spotify && data.spotify) {
-        enterSong.textContent = '♪ ' + data.spotify.song + ' - ' + data.spotify.artist;
-      } else {
-        enterSong.textContent = '♪ Not playing anything';
-      }
-
-      const section = document.getElementById('spotifySection');
-      if (data.listening_to_spotify && data.spotify) {
-        section.classList.add('visible');
-        document.getElementById('spotifyArt').src = data.spotify.album_art_url || '';
-        document.getElementById('spotifySong').textContent = data.spotify.song || 'Unknown';
-        document.getElementById('spotifyArtist').textContent = data.spotify.artist || '';
-      } else {
-        section.classList.remove('visible');
+      if (enterSong) {
+        if (data.listening_to_spotify && data.spotify) {
+          enterSong.textContent = '♪ ' + data.spotify.song + ' - ' + data.spotify.artist;
+        } else {
+          enterSong.textContent = '♪ Not playing anything';
+        }
       }
     }
 
@@ -981,6 +1009,97 @@
         if (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE') updatePresence(msg.d);
       };
     } catch (e) {}
+
+    // ========== GREETING + VISITOR COUNTER (synced with moe) ==========
+    function getTimeGreeting() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return 'good morning visitor :)';
+      if (h >= 12 && h < 17) return 'good afternoon visitor :)';
+      if (h >= 17 && h < 22) return 'good evening visitor :)';
+      return 'good night visitor :)';
+    }
+
+    let visitorCount = null;
+
+    function waitForMoeImage() {
+      return new Promise(resolve => {
+        const img = document.getElementById('moeCounter');
+        if (!img) return resolve();
+
+        if (img.complete && img.naturalHeight > 0) {
+          setTimeout(resolve, 500);
+          return;
+        }
+
+        const done = () => {
+          clearTimeout(fallback);
+          setTimeout(resolve, 500);
+        };
+
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+
+        const fallback = setTimeout(resolve, 2000);
+      });
+    }
+
+    async function fetchVisitorCount() {
+      try {
+        const res = await fetch(
+          'https://moe-counter-cf.raghavcheel.workers.dev/api/kennychan17?t=' + Date.now(),
+          { cache: 'no-store' }
+        );
+        const data = await res.json();
+        if (data && typeof data.count === 'number') {
+          visitorCount = data.count;
+          return visitorCount;
+        }
+      } catch (e) {
+        console.warn('Moe count fetch failed', e);
+      }
+
+      try {
+        const key = 'kc_site_visits';
+        let n = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+        localStorage.setItem(key, String(n));
+        visitorCount = n;
+        return n;
+      } catch (e) {
+        visitorCount = 1;
+        return 1;
+      }
+    }
+
+    function buildGreetingMessages() {
+      const msgs = [getTimeGreeting()];
+      if (visitorCount !== null) {
+        msgs.push("you're visitor #" + visitorCount);
+      }
+      msgs.push('thanks for stopping by');
+      return msgs;
+    }
+
+    function startGreetingRotation() {
+      const el = document.getElementById('greetingText');
+      if (!el) return;
+
+      let msgs = buildGreetingMessages();
+      let i = 0;
+
+      function showNext() {
+        el.classList.add('fade-out');
+        setTimeout(() => {
+          i = (i + 1) % msgs.length;
+          if (i === 0) msgs = buildGreetingMessages();
+          el.textContent = msgs[i];
+          el.classList.remove('fade-out');
+          el.classList.add('fade-in');
+        }, 600);
+      }
+
+      el.textContent = msgs[0];
+      setInterval(showNext, 4000);
+    }
 
     // ========== LAST.FM ==========
     const LASTFM_USER = 'kennychan17';
@@ -1032,7 +1151,7 @@
     });
 
     setInterval(() => {
-      if (currentPage === 'tracks') fetchLastfm();
+      if (currentPage === 'socials') fetchLastfm();
     }, 30000);
   </script>
 </body>
