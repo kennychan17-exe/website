@@ -131,8 +131,12 @@
     }
     .discord-banner {
       height: 130px; width: 100%; background-color: #1a1a1e;
-      background-image: url('https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg');
-      background-size: cover; background-position: center;
+      position: relative; overflow: hidden;
+    }
+    .discord-banner img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
     }
     .discord-body { position: relative; padding: 0 1.3rem 1.2rem; }
     .discord-avatar-wrap { position: relative; margin-top: -48px; margin-bottom: 0.85rem; width: 100px; height: 100px; }
@@ -267,8 +271,8 @@
       max-width: 360px;
       width: 100%;
       user-select: none;
-      overflow: hidden;          /* stops 3D covers from expanding the page */
-      contain: layout paint;     /* isolates layout so it can't push the page */
+      overflow: hidden;
+      contain: layout paint;
     }
     .coverflow {
       position: absolute;
@@ -308,7 +312,6 @@
       background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.35));
       pointer-events: none;
     }
-    /* Reflection */
     .cover-item .reflection {
       position: absolute;
       left: 0; right: 0;
@@ -625,7 +628,9 @@
     <main class="container">
       <section>
         <div class="discord-card">
-          <div class="discord-banner"></div>
+          <div class="discord-banner">
+            <img src="https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg" alt="banner" loading="eager">
+          </div>
           <div class="discord-body">
             <div class="discord-avatar-wrap">
               <img id="profileAvatar" src="https://cdn.discordapp.com/avatars/426206662425051136/3854cb2792f754bd0c5c89a89d9c6c53.png?size=256" class="discord-avatar" alt="KennyChan_">
@@ -696,7 +701,7 @@
         </article>
         <article class="card blog-card">
           <h3>ADHD</h3>
-          <p>I have hyperactivity disorder \~ ADHD I get distracted so easily.</p>
+          <p>I have hyperactivity disorder \\~ ADHD I get distracted so easily.</p>
           <div class="blog-meta">Overthinking</div>
         </article>
         <article class="card blog-card">
@@ -797,7 +802,7 @@
   <!-- ========== GUESTBOOK ========== -->
   <div id="page-guestbook" class="page">
     <div class="page-header">
-      <h1>Guestbook</h1>
+      <h1>Messages</h1>
       <p>leave a message · i'd love to hear from you</p>
     </div>
     <main class="container">
@@ -840,7 +845,7 @@
       </button>
       <button class="bottom-nav-btn" data-page="guestbook">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Guestbook
+        Messages
       </button>
     </div>
   </nav>
@@ -912,7 +917,6 @@
       if (isTransitioning || name === currentPage) return;
       isTransitioning = true;
 
-      // Stop coverflow timer when leaving Socials (prevents glitches)
       if (currentPage === 'socials' && name !== 'socials') {
         clearInterval(coverflowTimer);
         coverflowTimer = null;
@@ -926,7 +930,6 @@
         current.classList.remove('exit');
         current.style.display = 'none';
         next.style.display = 'block';
-        // force reflow before adding active
         void next.offsetHeight;
         next.classList.add('active');
         currentPage = name;
@@ -963,7 +966,6 @@
         activityEl.style.display = 'none';
       }
 
-      // Spotify Widget
       const spotifyWidget = document.getElementById('spotifyWidget');
       if (spotifyWidget) {
         if (data.listening_to_spotify && data.spotify) {
@@ -1046,7 +1048,6 @@
         const offset = i - coverflowIndex;
         const abs = Math.abs(offset);
 
-        // Tighter 3D so covers stay inside the overflow:hidden box
         const x = offset * 68;
         const z = -abs * 48;
         const rotY = offset * -30;
@@ -1054,14 +1055,13 @@
         const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
         const filter = abs === 0 ? 'none' : `brightness(${1 - abs * 0.22})`;
 
-        item.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
+        item.style.transform = `translateX(\( {x}px) translateZ( \){z}px) rotateY(\( {rotY}deg) scale( \){scale})`;
         item.style.opacity = opacity;
         item.style.filter = filter;
         item.style.zIndex = 10 - abs;
         item.style.pointerEvents = abs === 0 ? 'auto' : 'none';
       });
 
-      // Update info
       const t = coverflowTracks[coverflowIndex];
       if (!t) return;
 
@@ -1072,7 +1072,6 @@
       if (artistEl) artistEl.textContent = t.artist;
       if (timeEl) timeEl.textContent = t.nowPlaying ? '' : t.time;
 
-      // Progress bar animation (visual only)
       const bar = document.getElementById('cfProgress');
       if (bar) {
         bar.style.transition = 'none';
@@ -1125,7 +1124,6 @@
         </div>
       `;
 
-      // Click to jump
       container.querySelectorAll('.cover-item').forEach(item => {
         item.addEventListener('click', () => {
           coverflowIndex = parseInt(item.dataset.index);
@@ -1142,7 +1140,6 @@
       const container = document.getElementById('lastfmTracks');
       if (!container) return;
 
-      // Only show loading if empty
       if (!coverflowTracks.length) {
         container.innerHTML = `
           <div class="lastfm-loading">
@@ -1153,7 +1150,7 @@
 
       try {
         const res = await fetch(
-          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=6&_=${Date.now()}`
+          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=\( {LASTFM_USER}&api_key= \){LASTFM_API_KEY}&format=json&limit=6&_=${Date.now()}`
         );
 
         const data = await res.json();
@@ -1193,7 +1190,6 @@
       }
     }
 
-    // Load tracks
     setTimeout(fetchLastfm, 800);
 
     setInterval(() => {
@@ -1232,7 +1228,6 @@
           .select('*')
           .order('created_at', { ascending: false });
 
-        // fallback if column is named create_at
         if (error && error.message && error.message.includes('created_at')) {
           const res2 = await supabaseClient
             .from('guestbook')
@@ -1330,7 +1325,6 @@
       loadGuestbook();
     }
 
-    // Init guestbook when page is ready
     setTimeout(initGuestbook, 400);
   </script>
 </body>
