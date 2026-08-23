@@ -7,7 +7,6 @@
   <title>KennyChan_</title>
 
   <link rel="preload" as="image" href="https://raw.githubusercontent.com/kennychan17-exe/website/refs/heads/main/31935d65e1364ed5a81720e92d09c9bc.jpg">
-  <link rel="preload" as="image" href="https://cdn.discordapp.com/avatars/426206662425051136/3854cb2792f754bd0c5c89a89d9c6c53.png?size=256">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -633,7 +632,7 @@
           </div>
           <div class="discord-body">
             <div class="discord-avatar-wrap">
-              <img id="profileAvatar" src="https://cdn.discordapp.com/avatars/426206662425051136/3854cb2792f754bd0c5c89a89d9c6c53.png?size=256" class="discord-avatar" alt="KennyChan_">
+              <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" class="discord-avatar" alt="KennyChan_">
               <div id="statusDot" class="status-indicator offline"></div>
             </div>
             <div id="customStatusBubble" class="custom-status-bubble"></div>
@@ -943,6 +942,31 @@
     // ========== LANYARD ==========
     function updatePresence(data) {
       if (!data) return;
+
+      // ===== UPDATE AVATAR (live from Lanyard) =====
+      const avatarEl = document.getElementById('profileAvatar');
+      if (avatarEl && data.discord_user) {
+        const user = data.discord_user;
+        const isAnimated = user.avatar && user.avatar.startsWith('a_');
+        const ext = isAnimated ? 'gif' : 'png';
+        const newSrc = user.avatar
+          ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256`
+          : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(user.id) >> 22n) % 6}.png`;
+
+        if (avatarEl.src !== newSrc) {
+          avatarEl.src = newSrc;
+        }
+      }
+
+      // ===== UPDATE NAME / USERNAME =====
+      const nameEl = document.getElementById('lanyardName');
+      const userEl = document.getElementById('lanyardUsername');
+      if (nameEl && data.discord_user) {
+        nameEl.textContent = data.discord_user.global_name || data.discord_user.display_name || data.discord_user.username || 'KennyChan';
+      }
+      if (userEl && data.discord_user) {
+        userEl.textContent = data.discord_user.username || 'ballknowledge17';
+      }
 
       const statusDot = document.getElementById('statusDot');
       if (statusDot) statusDot.className = 'status-indicator ' + (data.discord_status || 'offline');
