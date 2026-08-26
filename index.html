@@ -300,6 +300,26 @@
       text-overflow: ellipsis;
       margin-top: 0.04rem;
     }
+    .rp-time {
+      font-size: 0.72rem;
+      color: rgba(160, 165, 185, 0.45);
+      margin-top: 0.12rem;
+    }
+    .rp-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2a2a32 0%, #1a1a20 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rp-fallback svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.55;
+    }
 
     .card {
       background: var(--card-bg); backdrop-filter: blur(18px); border: 1px solid var(--card-border);
@@ -779,11 +799,20 @@
                   <img id="rpArt" class="rp-art" alt="">
                   <img id="rpArtSm" class="rp-art-sm" alt="" style="display:none;">
                 </div>
+                <div class="rp-fallback" id="rpFallback" style="display:none;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <path d="M6 12h4M8 10v4"/>
+                    <circle cx="17" cy="10" r="1" fill="#c4b5fd" stroke="none"/>
+                    <circle cx="15" cy="13" r="1" fill="#c4b5fd" stroke="none"/>
+                  </svg>
+                </div>
                 <div class="rp-info">
                   <div class="rp-label" id="rpLabel">Playing</div>
                   <div class="rp-name" id="rpName"></div>
                   <div class="rp-details" id="rpDetails"></div>
                   <div class="rp-state" id="rpState"></div>
+                  <div class="rp-time" id="rpTime"></div>
                 </div>
               </div>
             </div>
@@ -1184,29 +1213,71 @@
           return null;
         }
 
+        // Fallback covers when Discord sends name only (no assets) — same idea as Discord's game list icon
+        const GAME_ICONS = {
+          'genshin impact': 'https://static-cdn.jtvnw.net/ttv-boxart/Genshin%20Impact-285x380.jpg',
+          'honkai: star rail': 'https://cdn.cloudflare.steamstatic.com/steam/apps/2183900/header.jpg',
+          'zenless zone zero': 'https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg',
+          'minecraft': 'https://cdn.cloudflare.steamstatic.com/steam/apps/247540/header.jpg',
+          'valorant': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1260840/header.jpg',
+          'league of legends': 'https://cdn.cloudflare.steamstatic.com/steam/apps/356130/header.jpg',
+          'roblox': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1515210/header.jpg',
+          'fortnite': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg',
+          'counter-strike 2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+          'cs2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+          'dead by daylight': 'https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg',
+          'ark: survival evolved': 'https://cdn.cloudflare.steamstatic.com/steam/apps/346110/header.jpg',
+          'visual studio code': 'https://cdn.discordapp.com/app-icons/383226320970055681/696e0a5274b89f338f25a62044d87eb8.png'
+        };
+
         const assets = playing.assets || {};
         const appId = playing.application_id;
-        const largeUrl = resolveAsset(assets.large_image, appId);
+        let largeUrl = resolveAsset(assets.large_image, appId);
         const smallUrl = resolveAsset(assets.small_image, appId);
+
+        // If no Discord asset, try known game icon by name
+        if (!largeUrl && playing.name) {
+          const key = playing.name.toLowerCase().trim();
+          if (GAME_ICONS[key]) largeUrl = GAME_ICONS[key];
+        }
+        const fallbackEl = document.getElementById('rpFallback');
+        const timeEl = document.getElementById('rpTime');
 
         if (artWrap && artEl) {
           if (largeUrl) {
             artEl.src = largeUrl;
             artEl.alt = assets.large_text || playing.name || '';
             artWrap.style.display = 'block';
+            if (fallbackEl) fallbackEl.style.display = 'none';
           } else {
             artWrap.style.display = 'none';
             artEl.removeAttribute('src');
+            if (fallbackEl) fallbackEl.style.display = 'flex';
           }
         }
         if (artSmEl) {
-          if (smallUrl) {
+          if (smallUrl && largeUrl) {
             artSmEl.src = smallUrl;
             artSmEl.alt = assets.small_text || '';
             artSmEl.style.display = 'block';
           } else {
             artSmEl.style.display = 'none';
             artSmEl.removeAttribute('src');
+          }
+        }
+
+        // Elapsed time
+        if (timeEl) {
+          const start = playing.timestamps && playing.timestamps.start;
+          if (start) {
+            const mins = Math.floor((Date.now() - start) / 60000);
+            if (mins < 1) timeEl.textContent = 'just now';
+            else if (mins < 60) timeEl.textContent = mins + 'm elapsed';
+            else timeEl.textContent = Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm elapsed';
+            timeEl.style.display = 'block';
+          } else {
+            timeEl.textContent = '';
+            timeEl.style.display = 'none';
           }
         }
 
@@ -1306,7 +1377,7 @@
         const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
         const filter = abs === 0 ? 'none' : `brightness(${1 - abs * 0.22})`;
 
-        item.style.transform = `translateX(\( {x}px) translateZ( \){z}px) rotateY(\( {rotY}deg) scale( \){scale})`;
+        item.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
         item.style.opacity = opacity;
         item.style.filter = filter;
         item.style.zIndex = 10 - abs;
