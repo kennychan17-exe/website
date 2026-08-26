@@ -126,26 +126,54 @@
     /* Discord Card */
     .discord-card {
       background: var(--card-bg); backdrop-filter: blur(18px); border: 1px solid var(--card-border);
-      border-radius: 16px; overflow: hidden; margin-bottom: 1.2rem; box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      border-radius: 18px; overflow: hidden; margin-bottom: 1.2rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .discord-card:hover {
+      border-color: rgba(196, 181, 253, 0.18);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55);
     }
     .discord-banner {
-      height: 130px; width: 100%; background-color: #1a1a1e;
+      height: 140px; width: 100%; background-color: #1a1a1e;
       position: relative; overflow: hidden;
+    }
+    .discord-banner::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 55%;
+      background: linear-gradient(to top, #101010 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
     }
     .discord-banner img {
       width: 100%; height: 100%;
       object-fit: cover; object-position: center;
       display: block;
     }
-    .discord-body { position: relative; padding: 0 1.3rem 1.2rem; }
+    .discord-body { position: relative; padding: 0 1.35rem 1.35rem; }
     .discord-avatar-wrap { position: relative; margin-top: -48px; margin-bottom: 0.85rem; width: 100px; height: 100px; }
     .discord-avatar {
       width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 5px solid #101010; background: #111;
       display: block; box-shadow: 0 4px 20px rgba(0,0,0,0.5); position: absolute; top: 6px; left: 6px; z-index: 1;
     }
+    .avatar-decoration {
+      position: absolute;
+      top: -4px; left: -4px;
+      width: 108px; height: 108px;
+      pointer-events: none;
+      z-index: 2;
+      display: none;
+      object-fit: contain;
+    }
+    .avatar-decoration.visible {
+      display: block;
+    }
     .status-indicator {
       position: absolute; bottom: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%;
       border: 3.5px solid #101010; background: #747f8d; z-index: 3;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.35);
     }
     .status-indicator.online { background: #23a55a; }
     .status-indicator.idle { background: #f0b232; }
@@ -153,24 +181,125 @@
     .status-indicator.offline { background: #747f8d; }
 
     .custom-status-bubble {
-      position: absolute; left: 100px; top: 16px; background: #1e1f22; border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 0.35rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: #fff; white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4); display: none; z-index: 2;
+      position: absolute; left: 104px; top: 14px;
+      background: rgba(30, 31, 34, 0.95);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #e8e8ed;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 2;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .custom-status-bubble.visible { display: block; }
     .custom-status-bubble::before {
-      content: ''; position: absolute; left: -6px; top: 50%; width: 11px; height: 11px; background: #1e1f22;
-      border-left: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); transform: translateY(-50%) rotate(45deg);
+      content: '';
+      position: absolute;
+      left: -5px; top: 50%;
+      width: 9px; height: 9px;
+      background: rgba(30, 31, 34, 0.95);
+      border-left: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transform: translateY(-50%) rotate(45deg);
     }
 
-    .discord-name-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.12rem; flex-wrap: wrap; }
+    .discord-name-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; flex-wrap: wrap; }
     .discord-name {
-      font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 50%, #93c5fd 100%);
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e2e0ff 0%, #c4b5fd 40%, #a78bfa 70%, #93c5fd 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .discord-username { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-    .discord-activity { font-size: 0.85rem; color: rgba(200, 210, 235, 0.65); margin-bottom: 0.45rem; display: none; }
+    .discord-username {
+      font-size: 0.88rem;
+      color: rgba(180, 185, 205, 0.55);
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.01em;
+    }
+    .discord-activity {
+      display: none;
+      margin-top: 0.65rem;
+      margin-bottom: 0.1rem;
+    }
+    .discord-activity.visible {
+      display: block;
+    }
+    .rp-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+    }
+    .rp-art-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    .rp-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #1a1a1e;
+      display: block;
+    }
+    .rp-art-sm {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid #141416;
+      object-fit: cover;
+      background: #1a1a1e;
+    }
+    .rp-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .rp-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(180, 185, 205, 0.5);
+      margin-bottom: 0.15rem;
+    }
+    .rp-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f0f0f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rp-details {
+      font-size: 0.8rem;
+      color: rgba(200, 205, 220, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.08rem;
+    }
+    .rp-state {
+      font-size: 0.78rem;
+      color: rgba(180, 185, 200, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.04rem;
+    }
 
     .card {
       background: var(--card-bg); backdrop-filter: blur(18px); border: 1px solid var(--card-border);
@@ -590,6 +719,7 @@
       .discord-banner { height: 110px; }
       .discord-avatar-wrap { width: 90px; height: 90px; margin-top: -42px; }
       .discord-avatar { width: 80px; height: 80px; }
+      .avatar-decoration { width: 98px; height: 98px; top: -4px; left: -4px; }
       .status-indicator { width: 18px; height: 18px; bottom: 6px; right: 6px; }
       .custom-status-bubble { left: 94px; top: 12px; font-size: 0.84rem; }
       .discord-name { font-size: 1.25rem; }
@@ -633,6 +763,7 @@
           <div class="discord-body">
             <div class="discord-avatar-wrap">
               <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" class="discord-avatar" alt="KennyChan_">
+              <img id="avatarDecoration" class="avatar-decoration" alt="" aria-hidden="true">
               <div id="statusDot" class="status-indicator offline"></div>
             </div>
             <div id="customStatusBubble" class="custom-status-bubble"></div>
@@ -642,7 +773,20 @@
             <div class="discord-username">
               <span id="lanyardUsername">ballknowledge17</span> · Atheist
             </div>
-            <div id="lanyardActivity" class="discord-activity"></div>
+            <div id="lanyardActivity" class="discord-activity">
+              <div class="rp-card">
+                <div class="rp-art-wrap" id="rpArtWrap" style="display:none;">
+                  <img id="rpArt" class="rp-art" alt="">
+                  <img id="rpArtSm" class="rp-art-sm" alt="" style="display:none;">
+                </div>
+                <div class="rp-info">
+                  <div class="rp-label" id="rpLabel">Playing</div>
+                  <div class="rp-name" id="rpName"></div>
+                  <div class="rp-details" id="rpDetails"></div>
+                  <div class="rp-state" id="rpState"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -958,6 +1102,23 @@
         }
       }
 
+      // ===== UPDATE AVATAR DECORATION =====
+      const decoEl = document.getElementById('avatarDecoration');
+      if (decoEl && data.discord_user) {
+        const deco = data.discord_user.avatar_decoration_data;
+        if (deco && deco.asset) {
+          // Discord CDN for avatar decorations
+          const decoSrc = `https://cdn.discordapp.com/avatar-decoration-presets/${deco.asset}.png?size=160&passthrough=true`;
+          if (decoEl.src !== decoSrc) {
+            decoEl.src = decoSrc;
+          }
+          decoEl.classList.add('visible');
+        } else {
+          decoEl.classList.remove('visible');
+          decoEl.removeAttribute('src');
+        }
+      }
+
       // ===== UPDATE NAME / USERNAME =====
       const nameEl = document.getElementById('lanyardName');
       const userEl = document.getElementById('lanyardUsername');
@@ -981,12 +1142,78 @@
         bubble.classList.remove('visible');
       }
 
+      // ===== RICH PRESENCE (Discord-style activity card) =====
       const activityEl = document.getElementById('lanyardActivity');
-      const playing = activities.find(a => [0,1,2,3,5].includes(a.type));
-      if (playing) {
+      // Prefer non-Spotify activities (Spotify has its own widget). Type 2 is Listening.
+      const playing = activities.find(a => [0, 1, 3, 5].includes(a.type))
+        || activities.find(a => a.type === 2 && a.name !== 'Spotify');
+
+      if (playing && activityEl) {
+        const typeLabels = { 0: 'Playing', 1: 'Streaming', 2: 'Listening', 3: 'Watching', 5: 'Competing' };
+        const labelEl = document.getElementById('rpLabel');
+        const nameEl = document.getElementById('rpName');
+        const detailsEl = document.getElementById('rpDetails');
+        const stateEl = document.getElementById('rpState');
+        const artWrap = document.getElementById('rpArtWrap');
+        const artEl = document.getElementById('rpArt');
+        const artSmEl = document.getElementById('rpArtSm');
+
+        if (labelEl) labelEl.textContent = typeLabels[playing.type] || 'Playing';
+        if (nameEl) nameEl.textContent = playing.name || '';
+        if (detailsEl) {
+          detailsEl.textContent = playing.details || '';
+          detailsEl.style.display = playing.details ? 'block' : 'none';
+        }
+        if (stateEl) {
+          stateEl.textContent = playing.state || '';
+          stateEl.style.display = playing.state ? 'block' : 'none';
+        }
+
+        // Resolve activity images (Discord app assets / media proxy)
+        function resolveAsset(imageKey, appId) {
+          if (!imageKey) return null;
+          if (imageKey.startsWith('mp:')) {
+            return 'https://media.discordapp.net/' + imageKey.slice(3);
+          }
+          if (imageKey.startsWith('https://') || imageKey.startsWith('http://')) {
+            return imageKey;
+          }
+          if (appId) {
+            return 'https://cdn.discordapp.com/app-assets/' + appId + '/' + imageKey + '.png';
+          }
+          return null;
+        }
+
+        const assets = playing.assets || {};
+        const appId = playing.application_id;
+        const largeUrl = resolveAsset(assets.large_image, appId);
+        const smallUrl = resolveAsset(assets.small_image, appId);
+
+        if (artWrap && artEl) {
+          if (largeUrl) {
+            artEl.src = largeUrl;
+            artEl.alt = assets.large_text || playing.name || '';
+            artWrap.style.display = 'block';
+          } else {
+            artWrap.style.display = 'none';
+            artEl.removeAttribute('src');
+          }
+        }
+        if (artSmEl) {
+          if (smallUrl) {
+            artSmEl.src = smallUrl;
+            artSmEl.alt = assets.small_text || '';
+            artSmEl.style.display = 'block';
+          } else {
+            artSmEl.style.display = 'none';
+            artSmEl.removeAttribute('src');
+          }
+        }
+
+        activityEl.classList.add('visible');
         activityEl.style.display = 'block';
-        activityEl.textContent = playing.details ? playing.name + ' — ' + playing.details : playing.name;
-      } else {
+      } else if (activityEl) {
+        activityEl.classList.remove('visible');
         activityEl.style.display = 'none';
       }
 
@@ -1174,7 +1401,7 @@
 
       try {
         const res = await fetch(
-          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=\( {LASTFM_USER}&api_key= \){LASTFM_API_KEY}&format=json&limit=6&_=${Date.now()}`
+          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=6&_=${Date.now()}`
         );
 
         const data = await res.json();
