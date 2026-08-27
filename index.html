@@ -1239,34 +1239,11 @@
           return null;
         }
 
-        // Fallback covers when Discord sends name only (no assets) — same idea as Discord's game list icon
-        const GAME_ICONS = {
-          'genshin impact': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg',
-          'honkai: star rail': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co6f0v.jpg',
-          'zenless zone zero': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co89c6.jpg',
-          'minecraft': 'https://static-cdn.jtvnw.net/ttv-boxart/Minecraft.jpg',
-          'valorant': 'https://static-cdn.jtvnw.net/ttv-boxart/VALORANT.jpg',
-          'league of legends': 'https://static-cdn.jtvnw.net/ttv-boxart/League%20of%20Legends.jpg',
-          'roblox': 'https://static-cdn.jtvnw.net/ttv-boxart/Roblox.jpg',
-          'fortnite': 'https://static-cdn.jtvnw.net/ttv-boxart/Fortnite.jpg',
-          'counter-strike 2': 'https://static-cdn.jtvnw.net/ttv-boxart/Counter-Strike%202.jpg',
-          'cs2': 'https://static-cdn.jtvnw.net/ttv-boxart/Counter-Strike%202.jpg',
-          'dead by daylight': 'https://static-cdn.jtvnw.net/ttv-boxart/Dead%20by%20Daylight.jpg',
-          'ark: survival evolved': 'https://static-cdn.jtvnw.net/ttv-boxart/ARK.jpg',
-          'visual studio code': 'https://cdn.discordapp.com/app-icons/383226320970055681/696e0a5274b89f338f25a62044d87eb8.png'
-        };
-
         const assets = playing.assets || {};
         const appId = playing.application_id;
-        let largeUrl = resolveAsset(assets.large_image, appId);
+        const largeUrl = resolveAsset(assets.large_image, appId);
         const smallUrl = resolveAsset(assets.small_image, appId);
-
-        // If no Discord asset, try known game icon by name
-        if (!largeUrl && playing.name) {
-          const key = playing.name.toLowerCase().trim();
-          if (GAME_ICONS[key]) largeUrl = GAME_ICONS[key];
-        }
-        const fallbackEl = document.getElementById('rpFallback');
+const fallbackEl = document.getElementById('rpFallback');
         const timeEl = document.getElementById('rpTime');
 
         if (artWrap && artEl) {
