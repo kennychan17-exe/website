@@ -221,104 +221,127 @@
       margin-bottom: 0.55rem;
       letter-spacing: 0.01em;
     }
+    /* Exact Discord profile activity style */
     .discord-activity {
       display: none;
-      margin-top: 0.65rem;
-      margin-bottom: 0.1rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.15rem;
     }
     .discord-activity.visible {
       display: block;
     }
+    .rp-section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b5bac1;
+      margin-bottom: 0.5rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
     .rp-card {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px;
-      padding: 0.7rem 0.85rem;
+      gap: 0.75rem;
     }
     .rp-art-wrap {
       position: relative;
-      width: 56px;
-      height: 56px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
     }
     .rp-art {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
       object-fit: cover;
-      background: #1a1a1e;
+      background: #1e1f22;
       display: block;
     }
     .rp-art-sm {
       position: absolute;
-      bottom: -4px;
-      right: -4px;
-      width: 22px;
-      height: 22px;
+      bottom: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 2.5px solid #141416;
+      border: 2px solid #111214;
       object-fit: cover;
-      background: #1a1a1e;
+      background: #1e1f22;
     }
     .rp-info {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
-    .rp-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: rgba(180, 185, 205, 0.5);
-      margin-bottom: 0.15rem;
-    }
+    .rp-label { display: none; }
     .rp-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #f0f0f5;
+      color: #f2f3f5;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.2;
     }
     .rp-details {
       font-size: 0.8rem;
-      color: rgba(200, 205, 220, 0.7);
+      color: #dbdee1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 0.08rem;
+      line-height: 1.2;
     }
     .rp-state {
-      font-size: 0.78rem;
-      color: rgba(180, 185, 200, 0.55);
+      font-size: 0.8rem;
+      color: #dbdee1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 0.04rem;
+      line-height: 1.2;
     }
     .rp-time {
-      font-size: 0.72rem;
-      color: rgba(160, 165, 185, 0.45);
-      margin-top: 0.12rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      color: #23a559;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    .rp-time svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
     .rp-fallback {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #2a2a32 0%, #1a1a20 100%);
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #1e1f22;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+    .rp-fallback img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .rp-fallback svg {
-      width: 28px;
-      height: 28px;
-      opacity: 0.55;
+      width: 24px;
+      height: 24px;
+      opacity: 0.45;
+    }
+    .rp-wrap {
+      background: #111214;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255,255,255,0.04);
     }
 
     .card {
@@ -794,25 +817,28 @@
               <span id="lanyardUsername">ballknowledge17</span> · Atheist
             </div>
             <div id="lanyardActivity" class="discord-activity">
-              <div class="rp-card">
-                <div class="rp-art-wrap" id="rpArtWrap" style="display:none;">
-                  <img id="rpArt" class="rp-art" alt="">
-                  <img id="rpArtSm" class="rp-art-sm" alt="" style="display:none;">
-                </div>
-                <div class="rp-fallback" id="rpFallback" style="display:none;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="6" width="20" height="12" rx="2"/>
-                    <path d="M6 12h4M8 10v4"/>
-                    <circle cx="17" cy="10" r="1" fill="#c4b5fd" stroke="none"/>
-                    <circle cx="15" cy="13" r="1" fill="#c4b5fd" stroke="none"/>
-                  </svg>
-                </div>
-                <div class="rp-info">
-                  <div class="rp-label" id="rpLabel">Playing</div>
-                  <div class="rp-name" id="rpName"></div>
-                  <div class="rp-details" id="rpDetails"></div>
-                  <div class="rp-state" id="rpState"></div>
-                  <div class="rp-time" id="rpTime"></div>
+              <div class="rp-wrap">
+                <div class="rp-section-label" id="rpLabel">Playing</div>
+                <div class="rp-card">
+                  <div class="rp-art-wrap" id="rpArtWrap" style="display:none;">
+                    <img id="rpArt" class="rp-art" alt="">
+                    <img id="rpArtSm" class="rp-art-sm" alt="" style="display:none;">
+                  </div>
+                  <div class="rp-fallback" id="rpFallback" style="display:none;">
+                    <img id="rpFallbackImg" alt="" style="display:none;">
+                    <svg id="rpFallbackSvg" viewBox="0 0 24 24" fill="none" stroke="#b5bac1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"/>
+                      <path d="M6 12h4M8 10v4"/>
+                      <circle cx="17" cy="10" r="1" fill="#b5bac1" stroke="none"/>
+                      <circle cx="15" cy="13" r="1" fill="#b5bac1" stroke="none"/>
+                    </svg>
+                  </div>
+                  <div class="rp-info">
+                    <div class="rp-name" id="rpName"></div>
+                    <div class="rp-details" id="rpDetails"></div>
+                    <div class="rp-state" id="rpState"></div>
+                    <div class="rp-time" id="rpTime"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1178,7 +1204,7 @@
         || activities.find(a => a.type === 2 && a.name !== 'Spotify');
 
       if (playing && activityEl) {
-        const typeLabels = { 0: 'Playing', 1: 'Streaming', 2: 'Listening', 3: 'Watching', 5: 'Competing' };
+        const typeLabels = { 0: 'Playing', 1: 'Streaming', 2: 'Listening to', 3: 'Watching', 5: 'Competing in' };
         const labelEl = document.getElementById('rpLabel');
         const nameEl = document.getElementById('rpName');
         const detailsEl = document.getElementById('rpDetails');
@@ -1215,18 +1241,18 @@
 
         // Fallback covers when Discord sends name only (no assets) — same idea as Discord's game list icon
         const GAME_ICONS = {
-          'genshin impact': 'https://static-cdn.jtvnw.net/ttv-boxart/Genshin%20Impact-285x380.jpg',
-          'honkai: star rail': 'https://cdn.cloudflare.steamstatic.com/steam/apps/2183900/header.jpg',
-          'zenless zone zero': 'https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg',
-          'minecraft': 'https://cdn.cloudflare.steamstatic.com/steam/apps/247540/header.jpg',
-          'valorant': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1260840/header.jpg',
-          'league of legends': 'https://cdn.cloudflare.steamstatic.com/steam/apps/356130/header.jpg',
-          'roblox': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1515210/header.jpg',
-          'fortnite': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg',
-          'counter-strike 2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
-          'cs2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
-          'dead by daylight': 'https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg',
-          'ark: survival evolved': 'https://cdn.cloudflare.steamstatic.com/steam/apps/346110/header.jpg',
+          'genshin impact': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg',
+          'honkai: star rail': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co6f0v.jpg',
+          'zenless zone zero': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co89c6.jpg',
+          'minecraft': 'https://static-cdn.jtvnw.net/ttv-boxart/Minecraft.jpg',
+          'valorant': 'https://static-cdn.jtvnw.net/ttv-boxart/VALORANT.jpg',
+          'league of legends': 'https://static-cdn.jtvnw.net/ttv-boxart/League%20of%20Legends.jpg',
+          'roblox': 'https://static-cdn.jtvnw.net/ttv-boxart/Roblox.jpg',
+          'fortnite': 'https://static-cdn.jtvnw.net/ttv-boxart/Fortnite.jpg',
+          'counter-strike 2': 'https://static-cdn.jtvnw.net/ttv-boxart/Counter-Strike%202.jpg',
+          'cs2': 'https://static-cdn.jtvnw.net/ttv-boxart/Counter-Strike%202.jpg',
+          'dead by daylight': 'https://static-cdn.jtvnw.net/ttv-boxart/Dead%20by%20Daylight.jpg',
+          'ark: survival evolved': 'https://static-cdn.jtvnw.net/ttv-boxart/ARK.jpg',
           'visual studio code': 'https://cdn.discordapp.com/app-icons/383226320970055681/696e0a5274b89f338f25a62044d87eb8.png'
         };
 
@@ -1253,6 +1279,10 @@
             artWrap.style.display = 'none';
             artEl.removeAttribute('src');
             if (fallbackEl) fallbackEl.style.display = 'flex';
+            const fbImg = document.getElementById('rpFallbackImg');
+            const fbSvg = document.getElementById('rpFallbackSvg');
+            if (fbImg) { fbImg.style.display = 'none'; fbImg.removeAttribute('src'); }
+            if (fbSvg) fbSvg.style.display = 'block';
           }
         }
         if (artSmEl) {
@@ -1266,17 +1296,20 @@
           }
         }
 
-        // Elapsed time
+        // Elapsed time — Discord style (green controller + mm:ss)
         if (timeEl) {
           const start = playing.timestamps && playing.timestamps.start;
           if (start) {
-            const mins = Math.floor((Date.now() - start) / 60000);
-            if (mins < 1) timeEl.textContent = 'just now';
-            else if (mins < 60) timeEl.textContent = mins + 'm elapsed';
-            else timeEl.textContent = Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm elapsed';
-            timeEl.style.display = 'block';
+            const totalSec = Math.floor((Date.now() - start) / 1000);
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            const timeStr = h > 0 ? (h + ':' + pad(m) + ':' + pad(s)) : (m + ':' + pad(s));
+            timeEl.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span>' + timeStr + '</span>';
+            timeEl.style.display = 'flex';
           } else {
-            timeEl.textContent = '';
+            timeEl.innerHTML = '';
             timeEl.style.display = 'none';
           }
         }
