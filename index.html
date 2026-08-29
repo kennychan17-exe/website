@@ -349,11 +349,63 @@
       border-radius: 16px; padding: 1.15rem 1.25rem; margin-bottom: 0.85rem;
     }
 
-    /* Spotify Widget */
-    #spotifyWidget { display: none; }
-    #spotifyWidget .spotify-label { font-size: 0.7rem; color: #1db954; font-weight: 600; margin-bottom: 0.2rem; letter-spacing: 0.03em; }
-    #spotifyWidget .spotify-song { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #spotifyWidget .spotify-artist { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Spotify — merged into Discord card, same style as activity */
+    #spotifyWidget {
+      display: none;
+      margin-top: 0.65rem;
+    }
+    #spotifyWidget.visible {
+      display: block;
+    }
+    #spotifyWidget .rp-wrap {
+      /* reuse activity wrap look */
+    }
+    #spotifyWidget .spotify-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b5bac1;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0;
+      text-transform: none;
+      font-family: inherit;
+    }
+    #spotifyWidget .spotify-label .spotify-icon {
+      color: #1db954;
+      font-weight: 700;
+    }
+    #spotifyWidget .spotify-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    #spotifyWidget .spotify-art {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #1e1f22;
+      flex-shrink: 0;
+    }
+    #spotifyWidget .spotify-song {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f2f3f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    #spotifyWidget .spotify-artist {
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: #dbdee1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
 
     .social-list { display: flex; flex-direction: column; gap: 0.5rem; }
     .social-item {
@@ -842,20 +894,24 @@
                 </div>
               </div>
             </div>
+
+            <!-- Spotify (inside About / Discord card) -->
+            <div id="spotifyWidget">
+              <div class="rp-wrap">
+                <div class="spotify-label">Listening to Spotify <span class="spotify-icon">♪</span></div>
+                <div class="spotify-row">
+                  <img id="spotifyArt" class="spotify-art" src="" alt="">
+                  <div style="flex:1;min-width:0;">
+                    <div class="spotify-song" id="spotifySong"></div>
+                    <div class="spotify-artist" id="spotifyArtist"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        <!-- Spotify Now Playing -->
-        <div class="card" id="spotifyWidget">
-          <div style="display: flex; align-items: center; gap: 0.9rem;">
-            <img id="spotifyArt" src="" alt="" style="width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #111;">
-            <div style="flex: 1; min-width: 0;">
-              <div class="spotify-label">LISTENING ON SPOTIFY</div>
-              <div class="spotify-song" id="spotifySong"></div>
-              <div class="spotify-artist" id="spotifyArtist"></div>
-            </div>
-          </div>
-        </div>
 
         <div class="badge-carousel">
           <div class="badge-track">
@@ -1298,14 +1354,46 @@ const fallbackEl = document.getElementById('rpFallback');
         activityEl.style.display = 'none';
       }
 
+      // Spotify — use Lanyard spotify object, or fall back to Spotify activity in activities[]
       const spotifyWidget = document.getElementById('spotifyWidget');
       if (spotifyWidget) {
+        let song = null, artist = null, art = null;
+
         if (data.listening_to_spotify && data.spotify) {
-          document.getElementById('spotifyArt').src = data.spotify.album_art_url || '';
-          document.getElementById('spotifySong').textContent = data.spotify.song || '';
-          document.getElementById('spotifyArtist').textContent = data.spotify.artist || '';
+          song = data.spotify.song;
+          artist = data.spotify.artist;
+          art = data.spotify.album_art_url;
+        } else {
+          const spAct = (data.activities || []).find(a =>
+            a.type === 2 && (a.name === 'Spotify' || (a.id && String(a.id).startsWith('spotify:')))
+          );
+          if (spAct) {
+            song = spAct.details || null;
+            artist = spAct.state || null;
+            const img = spAct.assets && spAct.assets.large_image;
+            if (img) {
+              if (img.startsWith('spotify:')) {
+                art = 'https://i.scdn.co/image/' + img.slice(8);
+              } else if (img.startsWith('mp:')) {
+                art = 'https://media.discordapp.net/' + img.slice(3);
+              } else if (img.startsWith('http')) {
+                art = img;
+              }
+            }
+          }
+        }
+
+        if (song) {
+          const artEl = document.getElementById('spotifyArt');
+          const songEl = document.getElementById('spotifySong');
+          const artistEl = document.getElementById('spotifyArtist');
+          if (artEl) artEl.src = art || '';
+          if (songEl) songEl.textContent = song;
+          if (artistEl) artistEl.textContent = artist || '';
+          spotifyWidget.classList.add('visible');
           spotifyWidget.style.display = 'block';
         } else {
+          spotifyWidget.classList.remove('visible');
           spotifyWidget.style.display = 'none';
         }
       }
