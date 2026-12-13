@@ -821,6 +821,56 @@
       .bottom-nav-btn { min-width: 56px; height: 50px; font-size: 0.54rem; }
     }
     .gb-status { font-size: 0.8rem; color: #f5a3a3; min-height: 1.1rem; margin-bottom: 0.5rem; }
+    /* Logo intro: letters blur in, star draws itself, text appears, everything lifts away on click */
+    .loader-logo { display: none; }
+    .enter-brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .eb-logo {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 10vw, 2.8rem); line-height: 1; color: #fff; display: flex;
+    }
+    .eb-l { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(8px); }
+    .eb-us { color: #c4b5fd; }
+    #enter-screen .enter-text { animation: none; opacity: 0; transform: none; }
+    #enter-screen.play .eb-l { animation: ebIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(0.15s + var(--i) * 0.07s); }
+    #enter-screen.play .enter-text { animation: enterIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards; }
+    #enter-screen.hide .enter-brand { transform: translateY(-34vh) scale(0.6); opacity: 0; }
+    @keyframes ebIn { to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      #enter-screen.play .eb-l, #enter-screen.play .enter-text {
+        animation-duration: 0.01s; animation-delay: 0s;
+      }
+    }
+    /* Smooth reveals: content rises in after entering and on every tab change */
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes navIn { from { opacity: 0; transform: translateY(26px); } }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(1) { --d: 1; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(2) { --d: 2; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(3) { --d: 3; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(4) { --d: 4; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(5) { --d: 5; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(6) { --d: 6; }
+    .page :is(.page-header, section, .games-love, .social-list, .gb-messages) > :nth-child(n+7) { --d: 7; }
+    .entered .page.active :is(.page-header, section) > * {
+      animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--d, 0) * 80ms);
+    }
+    .entered .page.active :is(.games-love, .social-list, .gb-messages) > * {
+      animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc((var(--d, 0) + 3) * 80ms);
+    }
+    .entered .bottom-nav-inner { animation: navIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards; }
+    .card, .gb-msg, .game-love-item, .social-item, .discord-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .card:hover, .gb-msg:hover { transform: translateY(-3px); border-color: rgba(196, 181, 253, 0.22); }
+    .discord-card:hover { transform: translateY(-3px); }
+    .bottom-nav-btn:hover { color: rgba(220, 215, 255, 0.85); }
+    @media (prefers-reduced-motion: reduce) {
+      .entered .page *, .entered .bottom-nav-inner { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -834,7 +884,9 @@
 
   <!-- ENTER SCREEN -->
   <div id="enter-screen">
-    <div class="enter-logo">KennyChan_</div>
+    <div class="enter-brand">
+      <div class="eb-logo" role="img" aria-label="KennyChan_"><span class="eb-l" style="--i:0">K</span><span class="eb-l" style="--i:1">e</span><span class="eb-l" style="--i:2">n</span><span class="eb-l" style="--i:3">n</span><span class="eb-l" style="--i:4">y</span><span class="eb-l" style="--i:5">C</span><span class="eb-l" style="--i:6">h</span><span class="eb-l" style="--i:7">a</span><span class="eb-l" style="--i:8">n</span><span class="eb-l eb-us" style="--i:9">_</span></div>
+    </div>
     <div class="enter-text">click anywhere to enter<span class="enter-cursor"></span></div>
   </div>
 
@@ -1146,6 +1198,7 @@
       setProgress(100, 'Ready');
       setTimeout(() => {
         loader.classList.add('hide');
+        enterScreen.classList.add('play');
         setTimeout(() => loader.remove(), 550);
       }, 350);
     }
@@ -1156,9 +1209,11 @@
     setTimeout(() => setProgress(30, 'Loading...'), 150);
     setTimeout(() => setProgress(60, 'Loading assets...'), 400);
     setTimeout(finishLoader, 4500);
+    setTimeout(() => enterScreen.classList.add('play'), 6000);
 
     // ========== ENTER ==========
     enterScreen.addEventListener('click', () => {
+      document.body.classList.add('entered');
       enterScreen.classList.add('hide');
       setTimeout(() => {
         enterScreen.remove();
