@@ -821,13 +821,25 @@
       .bottom-nav-btn { min-width: 56px; height: 50px; font-size: 0.54rem; }
     }
     .gb-status { font-size: 0.8rem; color: #f5a3a3; min-height: 1.1rem; margin-bottom: 0.5rem; }
+    /* Boot-up intro */
+    .boot {
+      width: min(86vw, 340px); min-height: 9.5rem; white-space: pre;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem; line-height: 1.9; color: rgba(255,255,255,0.55);
+    }
+    .boot .ok { color: #c4b5fd; }
+    .boot .caret {
+      display: inline-block; width: 0.55em; height: 1em; margin-left: 2px;
+      background: #c4b5fd; vertical-align: text-bottom; animation: blink 1s step-end infinite;
+    }
+    #loaderText { display: none; }
   </style>
 </head>
 <body>
 
   <!-- LOADER -->
   <div id="loader">
-    <div class="loader-logo">KennyChan_</div>
+    <div class="boot" id="boot" aria-hidden="true"></div>
     <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
     <div class="loader-text" id="loaderText">Loading...</div>
   </div>
@@ -1142,6 +1154,7 @@
     }
     function finishLoader() {
       if (finished) return;
+      if (!window.__introDone) { setTimeout(finishLoader, 120); return; }
       finished = true;
       setProgress(100, 'Ready');
       setTimeout(() => {
@@ -1149,6 +1162,54 @@
         setTimeout(() => loader.remove(), 550);
       }, 350);
     }
+    (function bootIntro() {
+      const el = document.getElementById('boot');
+      if (!el) { window.__introDone = true; return; }
+      const lines = [
+        ['booting kennychan_', ''],
+        ['loading fonts', 'ok'],
+        ['connecting to discord', 'ok'],
+        ['tuning spotify', 'ok'],
+        ['ready', '']
+      ];
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let li = 0;
+
+      function nextLine() {
+        el.querySelectorAll('.caret').forEach(c => c.remove());
+        if (li >= lines.length) { setTimeout(() => { window.__introDone = true; }, 450); return; }
+        const text = lines[li][0], status = lines[li][1];
+        li++;
+        setProgress(Math.round((li / lines.length) * 90));
+        const row = document.createElement('div');
+        const node = document.createTextNode('');
+        const caret = document.createElement('span');
+        caret.className = 'caret';
+        row.appendChild(node);
+        row.appendChild(caret);
+        el.appendChild(row);
+        const full = '> ' + text + (status ? ' ' + '.'.repeat(Math.max(3, 26 - text.length)) + ' ' : '');
+        let i = 0;
+        function finishRow() {
+          if (status) {
+            const ok = document.createElement('span');
+            ok.className = 'ok';
+            ok.textContent = status;
+            row.insertBefore(ok, caret);
+          }
+          setTimeout(nextLine, reduce ? 0 : 140);
+        }
+        if (reduce) { node.nodeValue = full; finishRow(); return; }
+        const t = setInterval(() => {
+          i++;
+          node.nodeValue = full.slice(0, i);
+          if (i >= full.length) { clearInterval(t); finishRow(); }
+        }, 22);
+      }
+      nextLine();
+      setTimeout(() => { window.__introDone = true; }, 7000);
+    })();
+
     Promise.all([document.fonts.ready]).then(() => {
       setProgress(90, 'Almost ready...');
       setTimeout(finishLoader, 400);
