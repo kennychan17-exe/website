@@ -961,6 +961,12 @@
     @keyframes muPulse { 50% { opacity: 0.5; } }
     @media (prefers-reduced-motion: reduce) { .mu-eq i, .mu-skel-row, .mu-skel-circ { animation: none; } }
     @media (max-width: 380px) { .mu-link { display: none; } .mu-now-art { width: 76px; height: 76px; } .mu-track-plays { display: none; } }
+
+    #enter-screen { cursor: default; }
+    #enter-screen.ready { cursor: pointer; }
+    /* No long-press "save image" / drag on pictures */
+    img, svg, canvas, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+    a img, button img, .mu-now img, .game-cover img { pointer-events: none; }
   </style>
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1319,7 +1325,17 @@
     setTimeout(() => enterScreen.classList.add('play'), 6000);
 
     // ========== ENTER ==========
+    // Clicks are ignored until the logo intro has fully played and "click anywhere to enter" is showing
+    let introReady = false;
+    new MutationObserver((m, obs) => {
+      if (enterScreen.classList.contains('play')) {
+        obs.disconnect();
+        setTimeout(() => { introReady = true; enterScreen.classList.add('ready'); }, 2500);
+      }
+    }).observe(enterScreen, { attributes: true, attributeFilter: ['class'] });
+
     enterScreen.addEventListener('click', () => {
+      if (!introReady) return;
       document.body.classList.add('entered');
       enterScreen.classList.add('hide');
       setTimeout(() => {
@@ -1863,6 +1879,14 @@ const fallbackEl = document.getElementById('rpFallback');
         }
       }
     }
+
+    // Block the long-press menu (save image / open image) on pictures and picture links
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest && e.target.closest('img, .mu-now, .mu-track, .mu-artist, .banner, .discord-banner, .discord-avatar-wrap')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
 
     // ========== MUSIC (stats.fm) ==========
     const STATSFM_USER = 'kennychan';
