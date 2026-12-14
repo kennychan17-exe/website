@@ -896,6 +896,71 @@
     @media (max-width: 440px) {
       .game-love-platforms { display: none; }   /* the platforms are already in the small line above the name */
     }
+
+    /* ===== Music section ===== */
+    .mu { margin-top: 1.8rem; padding-bottom: 1.2rem; }
+    .mu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin-bottom: 1rem; }
+    .mu-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); }
+    .mu-link { font-size: 0.74rem; color: var(--text-muted); text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .mu-link:hover { color: var(--accent); }
+
+    .mu-now { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 0.95rem; min-height: 124px;
+      border-radius: 20px; border: 1px solid var(--card-border); background: var(--card-bg); }
+    .mu-now-bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) saturate(1.4); opacity: 0.38; transform: scale(1.2); pointer-events: none; }
+    .mu-now > *:not(.mu-now-bg) { position: relative; z-index: 1; }
+    .mu-now-art { width: 92px; height: 92px; flex-shrink: 0; border-radius: 14px; object-fit: cover; background: #1a1a1a; box-shadow: 0 10px 26px rgba(0,0,0,0.5); }
+    .mu-now-text { min-width: 0; flex: 1; }
+    .mu-now-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: rgba(225,225,235,0.65); margin-bottom: 0.25rem; }
+    .mu-now-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 600; line-height: 1.2; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+    .mu-now-artist { margin-top: 0.2rem; font-size: 0.95rem; color: rgba(225,225,235,0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mu-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .mu-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: muEq 1s ease-in-out infinite; }
+    .mu-eq i:nth-child(2) { animation-delay: -0.4s; }
+    .mu-eq i:nth-child(3) { animation-delay: -0.7s; }
+    @keyframes muEq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+    .mu-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin: 1.6rem 0 1.1rem; }
+    .mu-top h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+    .mu-seg { display: flex; gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); }
+    .mu-seg button { font: inherit; font-size: 0.82rem; font-weight: 500; padding: 0.42rem 0.85rem; border: 0; border-radius: 999px; background: transparent; color: rgba(210,210,220,0.65); cursor: pointer; transition: background 0.2s, color 0.2s; white-space: nowrap; }
+    .mu-seg button.active { background: var(--accent); color: #17132b; }
+    .mu-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .mu-seg button:not(.active):hover { color: #fff; } }
+
+    .mu-label { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 0.8rem 0.1rem; }
+    .mu-artists { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 1.1rem; scrollbar-width: none; margin: 0 -1.1rem 1.5rem; padding: 0 1.1rem 0.3rem; min-height: 150px; }
+    .mu-artists::-webkit-scrollbar { display: none; }
+    .mu-artist { flex: 0 0 96px; scroll-snap-align: start; text-align: center; min-width: 0; }
+    .mu-artist-img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; background: #1a1a1a; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .mu-artist-fb { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 600; color: #fff; }
+    .mu-artist-name { margin-top: 0.6rem; font-size: 0.92rem; font-weight: 500; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mu-artist-rank { margin-top: 0.1rem; font-size: 0.8rem; color: var(--text-muted); }
+
+    .mu-tracks { display: flex; flex-direction: column; gap: 0.2rem; min-height: 120px; }
+    .mu-track { display: flex; align-items: center; gap: 0.85rem; padding: 0.5rem 0.2rem; border-radius: 14px; }
+    .mu-track-rank { width: 1.5rem; text-align: center; font-size: 1.05rem; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .mu-track-art { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #1a1a1a; }
+    .mu-track-text { min-width: 0; flex: 1; }
+    .mu-track-title { font-size: 1rem; font-weight: 500; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mu-track-artist { margin-top: 0.1rem; font-size: 0.88rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mu-track-plays { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .mu-more { display: block; margin: 0.9rem auto 0; font: inherit; font-size: 0.85rem; padding: 0.55rem 1.4rem; border-radius: 999px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: var(--text-main); cursor: pointer; }
+    .mu-more[hidden] { display: none; }
+    a.mu-now, a.mu-track, a.mu-artist { text-decoration: none; color: inherit; cursor: pointer; }
+    a.mu-track { transition: background 0.2s; }
+    @media (hover: hover) and (pointer: fine) {
+      a.mu-track:hover { background: rgba(255,255,255,0.05); }
+      a.mu-artist:hover .mu-artist-name, a.mu-now:hover .mu-now-title { color: var(--accent); }
+    }
+    a.mu-now:focus-visible, a.mu-track:focus-visible, a.mu-artist:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mu-empty { color: var(--text-muted); font-size: 0.88rem; padding: 1.2rem 0.2rem; }
+
+    .mu-skel-row { height: 54px; border-radius: 12px; background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.09), rgba(255,255,255,0.04)); background-size: 200% 100%; animation: muSkel 1.3s linear infinite; margin-bottom: 0.5rem; }
+    .mu-skel-circ { flex: 0 0 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,0.06); animation: muPulse 1.3s ease-in-out infinite; }
+    @keyframes muSkel { to { background-position: -200% 0; } }
+    @keyframes muPulse { 50% { opacity: 0.5; } }
+    @media (prefers-reduced-motion: reduce) { .mu-eq i, .mu-skel-row, .mu-skel-circ { animation: none; } }
+    @media (max-width: 380px) { .mu-link { display: none; } .mu-now-art { width: 76px; height: 76px; } .mu-track-plays { display: none; } }
   </style>
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1120,15 +1185,30 @@
         </div>
       </section>
 
-      <!-- Recent Songs -->
-      <section style="margin-top: 1.6rem; padding-bottom: 0.4rem; overflow: hidden;">
-        <div class="recent-plays-title">Recent Songs</div>
-        <div id="lastfmTracks" style="overflow: hidden;">
-          <div class="lastfm-loading">
-            <div class="lastfm-spinner"></div>
-            <div class="lastfm-loading-text">Loading tracks...</div>
+      <!-- Music -->
+      <section class="mu" id="music">
+        <div class="mu-head">
+          <h2>Music</h2>
+          <a href="https://stats.fm/kennychan" target="_blank" rel="noopener" class="mu-link">stats.fm/kennychan <span aria-hidden="true">&#8599;</span></a>
+        </div>
+
+        <a id="muNow" class="mu-now mu-skel"></a>
+
+        <div class="mu-top">
+          <h3>Top</h3>
+          <div class="mu-seg" role="tablist" aria-label="Time range">
+            <button type="button" class="active" data-range="weeks">4 weeks</button>
+            <button type="button" data-range="months">6 months</button>
+            <button type="button" data-range="lifetime">All time</button>
           </div>
         </div>
+
+        <div class="mu-label">Artists</div>
+        <div id="muArtists" class="mu-artists"></div>
+
+        <div class="mu-label">Tracks</div>
+        <div id="muTracks" class="mu-tracks"></div>
+        <button type="button" id="muMore" class="mu-more" hidden>Show more</button>
       </section>
     </main>
   </div>
@@ -1784,11 +1864,168 @@ const fallbackEl = document.getElementById('rpFallback');
       }
     }
 
-    setTimeout(fetchLastfm, 800);
+    // ========== MUSIC (stats.fm) ==========
+    const STATSFM_USER = 'kennychan';
+    const SFM = 'https://api.stats.fm/api/v1/users/' + encodeURIComponent(STATSFM_USER);
+    const muCache = {};
+    let muRange = 'weeks';
+    let muToken = 0;
+    let muExpanded = false;
 
-    setInterval(() => {
-      if (currentPage === 'socials') fetchLastfm();
-    }, 60000);
+    function muImg(cls, src, alt) {
+      return '<img class="' + cls + '" src="' + escapeHtml(src || PLACEHOLDER_ART) + '" alt="' + escapeHtml(alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=PLACEHOLDER_ART">';
+    }
+    function muHue(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
+      return h;
+    }
+    function muTrackArt(t) {
+      if (!t) return null;
+      if (t.albums && t.albums[0] && t.albums[0].image) return t.albums[0].image;
+      return t.image || null;
+    }
+    function muLink(kind, id) {
+      return id ? 'https://stats.fm/' + kind + '/' + encodeURIComponent(id) : null;
+    }
+    function muTrackArtist(t) {
+      return (t && t.artists ? t.artists.map(a => a.name).join(', ') : '') || '';
+    }
+    async function sfmGet(path) {
+      const res = await fetch(SFM + path);
+      if (res.status === 204 || res.status === 404) return null;
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function muLoadNow() {
+      const box = document.getElementById('muNow');
+      if (!box) return;
+      try {
+        let track = null, playing = false, when = null;
+        try {
+          const cur = await sfmGet('/streams/current');
+          if (cur && cur.item && cur.item.track) { track = cur.item.track; playing = true; }
+        } catch (e) {}
+        if (!track) {
+          const rec = await sfmGet('/streams/recent?limit=1');
+          const it = rec && rec.items && rec.items[0];
+          if (it && it.track) { track = it.track; when = it.endTime ? Math.floor(new Date(it.endTime).getTime() / 1000) : null; }
+        }
+        if (!track) { box.classList.remove('mu-skel'); box.innerHTML = '<div class="mu-empty">No songs yet</div>'; return; }
+        const art = muTrackArt(track);
+        const label = playing
+          ? '<span class="mu-eq" aria-hidden="true"><i></i><i></i><i></i></span> Now playing'
+          : (when ? 'Last played ' + timeAgo(when) : 'Last played');
+        box.classList.remove('mu-skel');
+        const nowHref = muLink('track', track.id);
+        if (nowHref) { box.setAttribute('href', nowHref); box.setAttribute('target', '_blank'); box.setAttribute('rel', 'noopener'); }
+        else { box.removeAttribute('href'); }
+        box.innerHTML =
+          (art ? '<div class="mu-now-bg" style="background-image:url(\'' + art + '\')"></div>' : '') +
+          muImg('mu-now-art', art, '') +
+          '<div class="mu-now-text">' +
+            '<div class="mu-now-label">' + label + '</div>' +
+            '<div class="mu-now-title">' + escapeHtml(track.name || 'Unknown') + '</div>' +
+            '<div class="mu-now-artist">' + escapeHtml(muTrackArtist(track)) + '</div>' +
+          '</div>';
+      } catch (err) {
+        console.error('Now playing error:', err);
+        if (box.classList.contains('mu-skel')) { box.classList.remove('mu-skel'); box.innerHTML = '<div class="mu-empty">Could not load songs. Check that your stats.fm profile is public.</div>'; }
+      }
+    }
+
+    async function muFetchTop(kind, range) {
+      const j = await sfmGet('/top/' + kind + '?range=' + range + '&limit=10');
+      return (j && j.items) || [];
+    }
+
+    function muSkeleton() {
+      document.getElementById('muArtists').innerHTML = '<div class="mu-skel-circ"></div>'.repeat(4);
+      document.getElementById('muTracks').innerHTML = '<div class="mu-skel-row"></div>'.repeat(5);
+      document.getElementById('muMore').hidden = true;
+    }
+
+    function muRender(data) {
+      const aBox = document.getElementById('muArtists');
+      const tBox = document.getElementById('muTracks');
+      const more = document.getElementById('muMore');
+      const artists = data.artists, tracks = data.tracks;
+
+      if (!artists.length) {
+        aBox.innerHTML = '<div class="mu-empty">Not enough listens for this range yet</div>';
+      } else {
+        aBox.innerHTML = artists.slice(0, 10).map((it, i) => {
+          const a = it.artist || {};
+          const name = a.name || 'Unknown';
+          const hue = muHue(name);
+          const pic = a.image
+            ? muImg('mu-artist-img', a.image, name)
+            : '<div class="mu-artist-fb" style="background:linear-gradient(135deg,hsl(' + hue + ',45%,32%),hsl(' + ((hue + 50) % 360) + ',45%,18%))">' + escapeHtml(name.charAt(0).toUpperCase()) + '</div>';
+          const ahref = muLink('artist', a.id);
+          return '<' + (ahref ? 'a href="' + ahref + '" target="_blank" rel="noopener"' : 'div') + ' class="mu-artist">' + pic +
+            '<div class="mu-artist-name">' + escapeHtml(name) + '</div>' +
+            '<div class="mu-artist-rank">#' + (it.position || i + 1) + '</div></' + (ahref ? 'a' : 'div') + '>';
+        }).join('');
+      }
+
+      if (!tracks.length) {
+        tBox.innerHTML = '<div class="mu-empty">Not enough listens for this range yet</div>';
+        more.hidden = true;
+        return;
+      }
+      const top = tracks.slice(0, 10);
+      const shown = muExpanded ? top : top.slice(0, 5);
+      tBox.innerHTML = shown.map((it, i) => {
+        const t = it.track || {};
+        const href = muLink('track', t.id);
+        return '<' + (href ? 'a href="' + href + '" target="_blank" rel="noopener"' : 'div') + ' class="mu-track">' +
+          '<div class="mu-track-rank">' + (it.position || i + 1) + '</div>' +
+          muImg('mu-track-art', muTrackArt(t), '') +
+          '<div class="mu-track-text">' +
+            '<div class="mu-track-title">' + escapeHtml(t.name || 'Unknown') + '</div>' +
+            '<div class="mu-track-artist">' + escapeHtml(muTrackArtist(t)) + '</div>' +
+          '</div>' +
+          (it.streams ? '<div class="mu-track-plays">' + it.streams + ' plays</div>' : '') +
+        '</' + (href ? 'a' : 'div') + '>';
+      }).join('');
+      more.hidden = top.length <= 5;
+      more.textContent = muExpanded ? 'Show less' : 'Show more';
+    }
+
+    async function muLoadTop(range) {
+      const token = ++muToken;
+      if (muCache[range]) { muRender(muCache[range]); return; }
+      muSkeleton();
+      try {
+        const [artists, tracks] = await Promise.all([muFetchTop('artists', range), muFetchTop('tracks', range)]);
+        muCache[range] = { artists, tracks };
+        if (token !== muToken) return;
+        muRender(muCache[range]);
+      } catch (err) {
+        console.error('Top stats error:', err);
+        if (token !== muToken) return;
+        document.getElementById('muArtists').innerHTML = '<div class="mu-empty">Could not load stats. Check that your stats.fm profile is public.</div>';
+        document.getElementById('muTracks').innerHTML = '';
+        document.getElementById('muMore').hidden = true;
+      }
+    }
+
+    document.querySelectorAll('.mu-seg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mu-seg button').forEach(b => b.classList.toggle('active', b === btn));
+        muRange = btn.dataset.range;
+        muExpanded = false;
+        muLoadTop(muRange);
+      });
+    });
+    document.getElementById('muMore').addEventListener('click', () => {
+      muExpanded = !muExpanded;
+      if (muCache[muRange]) muRender(muCache[muRange]);
+    });
+
+    setTimeout(() => { muLoadNow(); muLoadTop(muRange); }, 800);
+    setInterval(() => { if (currentPage === 'socials') muLoadNow(); }, 60000);
 
     // ========== GUESTBOOK (Supabase) ==========
     function formatDate(ts) {
