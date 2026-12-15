@@ -479,159 +479,6 @@
       border-radius: 6px;
     }
 
-    /* Recent Songs - 3D Coverflow */
-    .recent-plays-title {
-      text-align: center;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      color: rgba(200,200,210,0.5);
-      margin-bottom: 1.1rem;
-      font-weight: 500;
-    }
-
-    .coverflow-wrap {
-      perspective: 1000px;
-      perspective-origin: 50% 45%;
-      height: 210px;
-      position: relative;
-      margin: 0 auto 0.5rem;
-      max-width: 360px;
-      width: 100%;
-      user-select: none;
-      overflow: hidden;
-      contain: layout paint;
-      touch-action: pan-y;
-      cursor: grab;
-    }
-    .coverflow-wrap:active { cursor: grabbing; }
-    .coverflow {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      overflow: hidden;
-    }
-    .cover-item {
-      position: absolute;
-      width: 130px;
-      height: 130px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #111;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-    }
-    .cover-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-    .cover-item::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -1px;
-      height: 45%;
-      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.35));
-      pointer-events: none;
-    }
-    .cover-item .reflection {
-      position: absolute;
-      left: 0; right: 0;
-      top: 100%;
-      height: 50%;
-      background: inherit;
-      transform: scaleY(-1);
-      opacity: 0.18;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 65%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 65%);
-      pointer-events: none;
-      border-radius: 0 0 10px 10px;
-      overflow: hidden;
-    }
-    .cover-item .reflection img {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      filter: blur(0.5px);
-    }
-
-    .coverflow-info {
-      text-align: center;
-      margin-top: 0.1rem;
-      min-height: 58px;
-      overflow: hidden;
-    }
-    .coverflow-progress {
-      width: 120px;
-      height: 3px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 4px;
-      margin: 0 auto 0.55rem;
-      overflow: hidden;
-    }
-    .coverflow-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #c4b5fd, #93c5fd);
-      border-radius: 4px;
-      transition: width 0.15s linear;
-    }
-    .coverflow-song {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.12rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 0 1rem;
-    }
-    .coverflow-artist {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 0 1rem;
-    }
-    .coverflow-time {
-      font-size: 0.7rem;
-      color: rgba(180,190,210,0.4);
-      margin-top: 0.15rem;
-    }
-    .now-playing-badge {
-      display: inline-block;
-      font-size: 0.6rem;
-      background: #1db954;
-      color: #000;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-      font-weight: 600;
-      margin-left: 0.3rem;
-      vertical-align: middle;
-    }
-
-    .lastfm-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 2rem 1rem; }
-    .lastfm-spinner {
-      width: 26px; height: 26px; border: 2.5px solid rgba(196, 181, 253, 0.2);
-      border-top-color: #c4b5fd; border-radius: 50%; animation: spin 0.8s linear infinite;
-    }
-    .lastfm-loading-text { font-size: 0.88rem; color: var(--text-muted); }
-    .lastfm-empty { text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 1.4rem 1rem; }
-
-    @media (max-width: 600px) {
-      .coverflow-wrap { height: 190px; max-width: 300px; }
-      .cover-item { width: 112px; height: 112px; }
-      .cover-item .reflection img { height: 112px; }
-    }
 
     .blog-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; margin-bottom: 0.4rem; font-weight: 600; }
     .blog-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 0.65rem; }
@@ -967,11 +814,17 @@
     /* No long-press "save image" / drag on pictures */
     img, svg, canvas, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
     a img, button img, .mu-now img, .game-cover img { pointer-events: none; }
+
+    /* Quiet night sky behind everything */
+    #nightSky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 2.4s ease; pointer-events: none; }
+    .entered #nightSky { opacity: 1; }
   </style>
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+  <canvas id="nightSky" aria-hidden="true"></canvas>
+
 
   <!-- LOADER -->
   <div id="loader">
@@ -1008,7 +861,7 @@
           </div>
           <div class="discord-body">
             <div class="discord-avatar-wrap">
-              <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" class="discord-avatar" alt="KennyChan_">
+              <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" class="discord-avatar" alt="Profile picture">
               <img id="avatarDecoration" class="avatar-decoration" alt="" aria-hidden="true">
               <div id="statusDot" class="status-indicator offline"></div>
             </div>
@@ -1051,7 +904,7 @@
               <div class="rp-wrap">
                 <div class="spotify-label">Listening to Spotify <span class="spotify-icon">♪</span></div>
                 <div class="spotify-row">
-                  <img id="spotifyArt" class="spotify-art" src="" alt="">
+                  <img id="spotifyArt" class="spotify-art" alt="">
                   <div style="flex:1;min-width:0;">
                     <div class="spotify-song" id="spotifySong"></div>
                     <div class="spotify-artist" id="spotifyArtist"></div>
@@ -1362,11 +1215,6 @@
       if (isTransitioning || name === currentPage) return;
       isTransitioning = true;
 
-      if (currentPage === 'socials' && name !== 'socials') {
-        clearInterval(coverflowTimer);
-        coverflowTimer = null;
-      }
-
       const current = pages[currentPage];
       const next = pages[name];
       current.classList.add('exit');
@@ -1381,7 +1229,7 @@
         currentPage = name;
         navBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.page === name));
         isTransitioning = false;
-        if (name === 'socials') fetchLastfm();
+        if (name === 'socials') muLoadNow();
       }, 300);
     }
     navBtns.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
@@ -1603,9 +1451,11 @@ const fallbackEl = document.getElementById('rpFallback');
     setInterval(fetchLanyard, 30000);
 
     let lanyardBeat = null;
+    let lanyardDelay = 5000;
     function connectLanyard() {
       let ws;
       try { ws = new WebSocket('wss://api.lanyard.rest/socket'); } catch (e) { return; }
+      ws.onopen = () => { lanyardDelay = 5000; };
       ws.onmessage = (e) => {
         let msg;
         try { msg = JSON.parse(e.data); } catch (err) { return; }
@@ -1619,7 +1469,7 @@ const fallbackEl = document.getElementById('rpFallback');
           updatePresence(msg.d);
         }
       };
-      ws.onclose = () => { clearInterval(lanyardBeat); setTimeout(connectLanyard, 5000); };
+      ws.onclose = () => { clearInterval(lanyardBeat); setTimeout(connectLanyard, lanyardDelay); lanyardDelay = Math.min(lanyardDelay * 2, 60000); };
       ws.onerror = () => { try { ws.close(); } catch (err) {} };
     }
     connectLanyard();
@@ -1675,209 +1525,6 @@ const fallbackEl = document.getElementById('rpFallback');
       if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
       if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
       return Math.floor(seconds / 86400) + 'd ago';
-    }
-
-    let coverflowTracks = [];
-    let coverflowIndex = 0;
-    let coverflowTimer = null;
-    let progressTimer = null;
-    let lastShownIndex = -1;
-
-    function updateCoverflowPositions() {
-      const items = document.querySelectorAll('.cover-item');
-      if (!items.length) return;
-
-      items.forEach((item, i) => {
-        const offset = i - coverflowIndex;
-        const abs = Math.abs(offset);
-
-        const x = offset * 68;
-        const z = -abs * 48;
-        const rotY = offset * -30;
-        const scale = 1 - abs * 0.15;
-        const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
-        const filter = abs === 0 ? 'none' : `brightness(${1 - abs * 0.22})`;
-
-        item.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
-        item.style.opacity = opacity;
-        item.style.filter = filter;
-        item.style.zIndex = 10 - abs;
-        item.style.pointerEvents = 'none';
-      });
-
-      // Same song as before: leave the text and progress bar alone
-      const changed = lastShownIndex !== coverflowIndex;
-      lastShownIndex = coverflowIndex;
-      if (!changed) return;
-
-      const t = coverflowTracks[coverflowIndex];
-      if (!t) return;
-
-      const songEl = document.getElementById('cfSong');
-      const artistEl = document.getElementById('cfArtist');
-      const timeEl = document.getElementById('cfTime');
-      if (songEl) songEl.innerHTML = t.name + (t.nowPlaying ? ' <span class="now-playing-badge">Now</span>' : '');
-      if (artistEl) artistEl.textContent = t.artist;
-      if (timeEl) timeEl.textContent = t.nowPlaying ? '' : t.time;
-
-      const bar = document.getElementById('cfProgress');
-      if (bar) {
-        bar.style.transition = 'none';
-        bar.style.width = '0%';
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            bar.style.transition = 'width 4.2s linear';
-            bar.style.width = '100%';
-          });
-        });
-      }
-    }
-
-    function nextCover() {
-      if (!coverflowTracks.length) return;
-      coverflowIndex = (coverflowIndex + 1) % coverflowTracks.length;
-      updateCoverflowPositions();
-    }
-
-    function startCoverflowAuto() {
-      clearInterval(coverflowTimer);
-      if (currentPage !== 'socials') return;
-      coverflowTimer = setInterval(nextCover, 4500);
-    }
-
-    function renderCoverflow(tracks) {
-      const container = document.getElementById('lastfmTracks');
-      if (!container) return;
-
-      coverflowTracks = tracks;
-      coverflowIndex = 0;
-      lastShownIndex = -1;
-
-      let coversHtml = tracks.map((t, i) => `
-        <div class="cover-item" data-index="${i}">
-          <img src="${t.art}" alt="" loading="lazy" onerror="this.onerror=null;this.src=PLACEHOLDER_ART">
-          <div class="reflection"><img src="${t.art}" alt=""></div>
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        <div class="coverflow-wrap">
-          <div class="coverflow">
-            ${coversHtml}
-          </div>
-        </div>
-        <div class="coverflow-info">
-          <div class="coverflow-progress"><div class="coverflow-progress-bar" id="cfProgress"></div></div>
-          <div class="coverflow-song" id="cfSong"></div>
-          <div class="coverflow-artist" id="cfArtist"></div>
-          <div class="coverflow-time" id="cfTime"></div>
-        </div>
-      `;
-
-      // Swipe left/right to change song. Tap the side covers to jump. Tapping the middle one does nothing.
-      const wrap = container.querySelector('.coverflow-wrap');
-      let sx = 0, sy = 0, down = false;
-      function goTo(i) {
-        const n = coverflowTracks.length;
-        if (n < 2) return;
-        coverflowIndex = ((i % n) + n) % n;
-        updateCoverflowPositions();
-        startCoverflowAuto();
-      }
-      wrap.addEventListener('pointerdown', (e) => {
-        down = true; sx = e.clientX; sy = e.clientY;
-        try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
-      });
-      wrap.addEventListener('pointerup', (e) => {
-        if (!down) return;
-        down = false;
-        const dx = e.clientX - sx, dy = e.clientY - sy;
-        if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-          goTo(coverflowIndex + (dx < 0 ? 1 : -1));
-        } else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
-          const r = wrap.getBoundingClientRect();
-          const rel = e.clientX - (r.left + r.width / 2);
-          if (rel > 60) goTo(coverflowIndex + 1);
-          else if (rel < -60) goTo(coverflowIndex - 1);
-        }
-      });
-      wrap.addEventListener('pointercancel', () => { down = false; });
-
-      updateCoverflowPositions();
-      startCoverflowAuto();
-    }
-
-    async function fetchLastfm() {
-      const container = document.getElementById('lastfmTracks');
-      if (!container) return;
-
-      if (!coverflowTracks.length) {
-        container.innerHTML = `
-          <div class="lastfm-loading">
-            <div class="lastfm-spinner"></div>
-            <div class="lastfm-loading-text">Loading tracks...</div>
-          </div>`;
-      }
-
-      try {
-        const base = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(LISTENBRAINZ_USER);
-        const res = await fetch(base + '/listens?count=6');
-        if (!res.ok) throw new Error('ListenBrainz HTTP ' + res.status);
-        const json = await res.json();
-        const listens = (json.payload && json.payload.listens) || [];
-
-        // Song playing right now (separate endpoint)
-        let nowItem = null;
-        try {
-          const pn = await fetch(base + '/playing-now');
-          const pnJson = await pn.json();
-          nowItem = (pnJson.payload && pnJson.payload.listens && pnJson.payload.listens[0]) || null;
-        } catch (e) {}
-
-        if (!listens.length && !nowItem) {
-          container.innerHTML = '<div class="lastfm-empty">No recent tracks found</div>';
-          return;
-        }
-
-        function coverFor(meta) {
-          const m = meta.mbid_mapping || {};
-          if (m.caa_id && m.caa_release_mbid) {
-            return 'https://coverartarchive.org/release/' + m.caa_release_mbid + '/' + m.caa_id + '-250.jpg';
-          }
-          const rel = (meta.additional_info || {}).release_mbid;
-          return rel ? 'https://coverartarchive.org/release/' + rel + '/front-250' : PLACEHOLDER_ART;
-        }
-
-        const tracks = [];
-        if (nowItem && nowItem.track_metadata) {
-          const meta = nowItem.track_metadata;
-          tracks.push({
-            name: meta.track_name || 'Unknown',
-            artist: meta.artist_name || 'Unknown',
-            art: coverFor(meta),
-            time: '',
-            nowPlaying: true
-          });
-        }
-        listens.forEach(l => {
-          const meta = l.track_metadata || {};
-          tracks.push({
-            name: meta.track_name || 'Unknown',
-            artist: meta.artist_name || 'Unknown',
-            art: coverFor(meta),
-            time: timeAgo(l.listened_at),
-            nowPlaying: false
-          });
-        });
-
-        renderCoverflow(tracks.slice(0, 6));
-
-      } catch (err) {
-        console.error('Last.fm error:', err);
-        if (!coverflowTracks.length) {
-          container.innerHTML = '<div class="lastfm-empty">Could not load tracks</div>';
-        }
-      }
     }
 
     // Block the long-press menu (save image / open image) on pictures and picture links
@@ -2193,5 +1840,100 @@ const fallbackEl = document.getElementById('rpFallback');
 
     setTimeout(initGuestbook, 400);
   </script>
+
+<script>
+(function () {
+  var cv = document.getElementById('nightSky');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, stars = [], meteors = [];
+  var raf = 0, lastT = 0, time = 0, nextAt = 6;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+
+    // sparse, uneven field: a few bright stars, many faint ones, no two too close
+    var target = Math.round(W * H / 7000), tries = 0, minD = 26;
+    stars = [];
+    while (stars.length < target && tries < target * 40) {
+      tries++;
+      var x = rnd(0, W), y = rnd(0, H), ok = true;
+      for (var i = 0; i < stars.length; i++) {
+        var dx = stars[i].x - x, dy = stars[i].y - y;
+        if (dx * dx + dy * dy < minD * minD) { ok = false; break; }
+      }
+      if (!ok) continue;
+      var k = Math.random();
+      stars.push({
+        x: x, y: y,
+        r: k > 0.97 ? rnd(1.3, 1.6) : k > 0.8 ? rnd(0.85, 1.1) : rnd(0.45, 0.75),
+        a: k > 0.97 ? rnd(0.8, 0.95) : rnd(0.3, 0.75),
+        tw: Math.random() < 0.3, ph: rnd(0, 6.283), sp: rnd(0.25, 0.7),
+        c: pick(['255,255,255', '255,255,255', '255,255,255', '255,242,222', '214,226,255'])
+      });
+    }
+  }
+
+  function spawn() {
+    var dir = Math.random() < 0.6 ? -1 : 1, ang = rnd(0.28, 0.5), speed = rnd(700, 950);
+    meteors.push({
+      x: dir < 0 ? rnd(W * 0.45, W * 1.0) : rnd(0, W * 0.55), y: rnd(0, H * 0.3),
+      vx: dir * Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+      len: rnd(70, 130), life: 0, dur: rnd(0.55, 0.85)
+    });
+  }
+
+  function draw(dt) {
+    time += dt;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], a = s.a;
+      if (!reduce && s.tw) a *= 0.82 + 0.18 * Math.sin(time * s.sp + s.ph);
+      ctx.fillStyle = 'rgba(' + s.c + ',' + a + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+
+    if (reduce) return;
+    nextAt -= dt;
+    if (nextAt <= 0) { spawn(); nextAt = rnd(14, 28); }
+    for (var k = meteors.length - 1; k >= 0; k--) {
+      var p = meteors[k];
+      p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      var u = p.life / p.dur;
+      if (u >= 1) { meteors.splice(k, 1); continue; }
+      var env = ease(u / 0.2) * (1 - ease((u - 0.5) / 0.5));
+      var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy), tx = p.x - (p.vx / sp) * p.len, ty = p.y - (p.vy / sp) * p.len;
+      var g = ctx.createLinearGradient(p.x, p.y, tx, ty);
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.9 * env) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+  }
+
+  function loop(ts) {
+    raf = requestAnimationFrame(loop);
+    var dt = Math.min((ts - lastT) / 1000, 0.05); lastT = ts;
+    draw(dt);
+  }
+  function start() { stop(); resize(); lastT = performance.now(); if (reduce) draw(0); else raf = requestAnimationFrame(loop); }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(start, 150); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  window.__nightSky = { spawn: spawn };
+  start();
+})();
+</script>
 </body>
 </html>
